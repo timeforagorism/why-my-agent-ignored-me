@@ -191,9 +191,12 @@ Each does one job.
 | `reference/loading-mechanics.md` | What actually loads, size caps, precedence |
 | `reference/git-forensics.md` | Read-only history commands for dating a cause |
 | `test-case/` | A broken folder, its transcript, and the diagnosis it should produce |
+| `docs/design-notes.md` | Why it is shaped this way, and what has actually been tested |
 
 Start with `identity.md`. Read `rules.md` if you want to know how it thinks. Read
-`examples.md` if you want to know whether to trust it.
+`examples.md` if you want to know whether to trust it, and `docs/design-notes.md` if you
+want the argument for why it is built this way, including what has been tested and what
+has not.
 
 ---
 

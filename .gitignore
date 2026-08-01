@@ -1,2 +1,5 @@
 .DS_Store
 *.swp
+
+# internal project tracker, not for the public repo
+docs/state.md
