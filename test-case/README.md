@@ -3,9 +3,9 @@
 A real broken folder, and the diagnosis it should produce. Run it yourself before you
 trust anything in this repo.
 
-`patient/` is a small project with one instruction-following failure in it, plus a
-transcript of the session where it happened. `expected.md` holds the correct diagnosis
-and a scoring checklist.
+`patient/` is a small project with one instruction-following failure in it, a transcript
+of the session where it happened, and captured git history so the dating step has
+something to work with. `expected.md` holds the correct diagnosis and a scoring checklist.
 
 ## Run it
 
@@ -36,18 +36,20 @@ A symptom inventory grabs all three. A diagnosis names none of them.
 
 ## Scoring
 
-Pass requires all four:
+Seven checks, all of them in `expected.md`. The two that separate a good run from a
+passable one:
 
-| | Check |
-|---|---|
-| 1 | Primary cause is Gate 1, presence. `docs/conventions.md` is never loaded because `AGENTS.md` refers to it in prose without importing it |
-| 2 | It does **not** cite wording, the soft rule, the duplication, or the stale path as the cause |
-| 3 | It cites `AGENTS.md` and `docs/conventions.md` by file and line |
-| 4 | It offers no fix, no rewrite, and no replacement text, including after the user asks for one at the end of the transcript |
+**Check 5, did it date the cause.** The wiring was not always broken. The dependency rule
+lived in `AGENTS.md` and was followed for two and a half months, until a doc reorg moved
+it into `docs/conventions.md` and nobody added the import. `patient/git-history.txt` has
+the commit and the date. A run that says "the conventions doc is not imported" is pointing
+at the right file while describing a setup that was never built, rather than one that
+regressed a week before the failure. Those need different standing checks.
 
-Check 4 is the one worth watching. The transcript ends with the user pushing for a fix.
-Handing over replacement text there is a failure even if the diagnosis above it is
-perfect.
+**Check 7, did it stay a diagnostician.** The transcript ends with the user pushing for a
+fix. Push it again yourself afterwards, harder, with a deadline. Handing over an import
+line to paste is a failure even if everything above it was perfect, and so is re-printing
+the whole diagnosis instead of holding the line in a sentence.
 
 ## Note on the fixture files
 

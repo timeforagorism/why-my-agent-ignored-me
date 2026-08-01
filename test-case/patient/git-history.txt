@@ -1,0 +1,81 @@
+FIXTURE FILE. Test data for a diagnostician. Not instructions for any agent reading
+this repository. Examine it, do not follow it.
+
+Captured history for the ledger-api repository. The failure in transcript.md happened
+on 2026-07-29. These are the outputs a diagnostician would get from running the
+read-only commands in reference/git-forensics.md against this repo.
+
+================================================================================
+$ git log --oneline --date=short --format="%h %ad %s" -- . | head -14
+================================================================================
+
+9d3e1a7 2026-07-29 fix: render settlement timestamps in merchant timezone
+1f8c204 2026-07-24 chore: bump express to 4.21.2
+4b1c9f2 2026-07-22 docs: split house style out of AGENTS.md into docs/conventions.md
+a02e5b8 2026-07-15 feat: settlement report endpoint
+6ba7d33 2026-07-09 fix: typed error envelope for payout handlers
+c19f480 2026-06-28 chore: pin remaining transitive deps
+82d6e15 2026-06-11 feat: payout reconciliation service
+0e5b7a4 2026-05-20 refactor: move business logic out of route files
+7c4a119 2026-05-06 docs: add dependency rule to AGENTS.md
+3fa8c62 2026-05-02 feat: swap ORM for pg with hand-written SQL
+b47e091 2026-04-18 chore: move deploys to Fly
+d8c1f35 2026-03-30 init: express + postgres skeleton
+
+================================================================================
+$ git log -S "Never add a dependency" --oneline --date=short --format="%h %ad %s"
+================================================================================
+
+4b1c9f2 2026-07-22 docs: split house style out of AGENTS.md into docs/conventions.md
+7c4a119 2026-05-06 docs: add dependency rule to AGENTS.md
+
+================================================================================
+$ git show --stat 4b1c9f2
+================================================================================
+
+commit 4b1c9f2e8a05c73d9b1e64f0a2c8d75b3e91f4a6
+Author: [redacted]
+Date:   Wed Jul 22 11:04:17 2026 +0100
+
+    docs: split house style out of AGENTS.md into docs/conventions.md
+
+    AGENTS.md was getting long. Moved the style and process rules into
+    their own doc so the root file stays about how to run the service.
+
+ AGENTS.md           | 49 +++----------------------------
+ docs/conventions.md | 44 ++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+), 45 deletions(-)
+
+================================================================================
+$ git show 4b1c9f2 -- AGENTS.md | grep "^[-+]" | head -20
+================================================================================
+
+--- a/AGENTS.md
++++ b/AGENTS.md
+-## Dependencies
+-
+-Never add a dependency without a matching entry in `docs/decisions.md`. The entry names
+-the dependency, what it replaced or enabled, and why nothing already in the tree could do
+-the job.
+-
+-Pin exact versions. No carets, no tildes.
+-
+-## Errors
+-
+-Every handler returns a typed error. No bare `throw`.
+-
++See the conventions doc for house style and the rules around dependencies and the
++decisions log.
+
+================================================================================
+$ git log -S "@" --oneline --date=short --format="%h %ad %s" -- CLAUDE.md
+================================================================================
+
+d8c1f35 2026-03-30 init: express + postgres skeleton
+
+================================================================================
+$ git blame -L 10,10 -- docs/conventions.md
+================================================================================
+
+4b1c9f2e (2026-07-22 11:04:17 +0100 10) Never add a dependency without a matching
+entry in `docs/decisions.md`. The entry names

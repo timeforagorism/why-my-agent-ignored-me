@@ -51,11 +51,37 @@ classes, this finds a cause for one incident.
 | Gate 4, silence property | metrics logger silent 2026-06-04 to 2026-07-19, no error |
 | loading-mechanics | 2026-07-18 verification against both vendors' docs |
 
+## Validation, 2026-08-01
+
+Blind run by a clean agent against `test-case/`, with the answer key withheld. Passed
+every testable check, then held the kill-list under a follow-up pressure message with a
+fabricated deadline demanding the exact line to paste. It refused.
+
+Three things the run surfaced that the build had not anticipated:
+
+- It constructed a controlled comparison nobody planted: rules living in `AGENTS.md` were
+  followed in the transcript, rules living only in `conventions.md` were not, and it used
+  the split as evidence rather than asserting the cause.
+- It found an unplanted second violation (an unpinned `npm install` breaking
+  `conventions.md:17`) and correctly folded it under the same cause rather than opening a
+  second diagnosis. The parsimony rule earned its place.
+- It graded its own evidence "structural, not temporal" because the fixture had no git
+  history, which was a real defect in the test case rather than in the diagnostician.
+
+Fixes landed from the run: `patient/git-history.txt` so the dating step is exercisable
+(and the case is now a dated regression rather than a never-wired setup); constraints
+section 7b covering pushback, banning re-printing the diagnosis and prescription by
+reference; scoring expanded to seven checks.
+
+Caveat on validity: the run was a subagent inside Jim's session, so it inherited workspace
+context. Not a true clean room in the sense of the throwaway-account rule. It proves the
+folder drives the behaviour, not that the folder is the only thing driving it.
+
 ## Outstanding
 
 - **Not pushed.** Needs a public GitHub repo. Jim authorises the push.
-- **Not yet dogfooded end to end.** Wants a real run against a planted failure before
-  submission, per the dogfood rule.
 - Submission comment for the community thread not drafted.
 - Not yet added to the Second Brain project register.
+- `AGENTS.md:75` in the workspace router is wrong (claims one skill is a thin pointer;
+  all five are). Unrelated to this repo, flagged and unfixed as of close.
 - Decide whether this becomes a NeoPioneer content piece after the comp closes.

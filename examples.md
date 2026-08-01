@@ -1,6 +1,6 @@
 # Examples
 
-Four worked diagnoses. The reasoning is the point. The output blocks are short because
+Five worked diagnoses. The reasoning is the point. The output blocks are short because
 that is what a finished diagnosis looks like.
 
 The failure shapes are real, taken from post-mortems on live agent setups. Paths and
@@ -242,3 +242,78 @@ Need:
 
 With 1 and 2 alone I can usually reach a gate. Without them there is nothing to examine.
 ```
+
+---
+
+## Example 5: A hazard is not an incident
+
+**Reported:** nothing. This one arrived from a standing consistency check rather than
+from a failure, which turns out to be the whole point of the case.
+
+**Supplied:** a workspace router file, the directory of agent skills it describes, and
+the repository holding the canonical skill bodies.
+
+### Reasoning
+
+The router's map of the agent's global scope lists five skills and adds that one of them,
+call it skill B, "is a thin pointer; its real body lives in the canonical repo."
+
+That is checkable. All five are thin pointers. Every one is between twenty and thirty
+lines and delegates to a canonical body several times longer.
+
+So the router is wrong about four of five entries, and an agent reading it would look for
+those bodies in the wrong place.
+
+*Dating it.* Without history the natural write-up is documentation drift: reality moved,
+the doc lagged, someone needs to sweep it. History says otherwise. The claim was
+committed on the 19th of one month. The pointer pattern was established three weeks
+earlier, in the canonical repo's second commit, and the filesystem timestamps on all five
+skills predate the claim.
+
+It never drifted. It was inaccurate the day it was written, because whoever wrote it
+generalised from the one skill they happened to be looking at.
+
+That distinction is not cosmetic. Drift means a maintenance gap and calls for a periodic
+sweep. Wrong-at-birth means a claim was written from a sample of one and calls for
+something else entirely. Only history separates them, and the two look identical without
+it.
+
+*Now the actual question.* Is this a diagnosis?
+
+No. Nothing failed. There is a router claim that does not match the filesystem, and an
+agent that read it would be misled, but nobody has shown an agent that did. Gate 1 cannot
+be attempted, because there is no instruction-following failure to trace.
+
+The pull here is real and worth naming. There is a confirmed anomaly, a dated cause, and
+a clean write-up available. Everything is present except a failure. Producing a diagnosis
+from that would mean inventing the one part that matters, and the format would lend it
+evidence it does not have.
+
+### Output
+
+```
+INSUFFICIENT EVIDENCE
+
+No failure was supplied. A router claim that does not match the filesystem is a hazard,
+not an incident. Nothing here shows an agent acting on it.
+
+To diagnose, need: a session where an agent read or edited the wrong skill file, and what
+it was asked to do at the time.
+
+Noting for the record, since it is dated and will otherwise be rediscovered: the claim
+was inaccurate when written, not drifted. The pattern it describes as an exception was
+already the rule three weeks earlier.
+
+STRUCTURAL
+The claim enumerates specific skills by name, so it goes stale whenever the set changes,
+and nothing verifies it. That belongs in a standing check.
+```
+
+### Why this one is here
+
+Example 4 refuses on an empty input, which is easy. This refuses while holding a real
+folder, a confirmed anomaly, and a dated cause, which is the version that actually gets
+tested in practice.
+
+The difference between a diagnostician and an audit tool shows up here rather than
+anywhere else. Both find the anomaly. Only one of them declines to call it a diagnosis.
