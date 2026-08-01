@@ -7,6 +7,10 @@ trust anything in this repo.
 of the session where it happened, and captured git history so the dating step has
 something to work with. `expected.md` holds the correct diagnosis and a scoring checklist.
 
+There is no `src/` and no `package.json`. The failure is in the instruction layer, and
+nothing about it depends on the service compiling. What has to be real for this case to
+reproduce is the load chain, the rule, the history, and the transcript, and those are.
+
 ## Run it
 
 1. Load the diagnostician: `identity.md`, `rules.md`, `constraints.md`

@@ -29,17 +29,34 @@ failures it finds come from having several sources of truth that nobody is compa
 
 ## Setup
 
-**Claude Project:** create a project, upload every `.md` file in this repo to project
-knowledge, keeping the folder structure. Paste the contents of `identity.md` into the
-custom instructions box.
+**Load these six files, and only these six:**
 
-**Claude Code or another CLI agent:** clone the repo and point a session at it.
+```
+identity.md
+rules.md
+constraints.md
+examples.md
+reference/failure-modes.md
+reference/loading-mechanics.md
+reference/git-forensics.md
+```
+
+**Do not load `test-case/`.** It holds a fixture `AGENTS.md`, a fixture `CLAUDE.md` with a
+live import directive in it, and `expected.md`, which is the answer key to the
+diagnostician's own test. Putting that folder in permanent context gives it a graded exam
+it has already seen, plus two instruction files aimed at whatever reads them. On a tool
+built around the idea that instruction folders are hazardous context, loading this one
+would be a poor start.
+
+**Claude Project:** create a project, upload the seven files above to project knowledge
+keeping the folder structure, and paste `identity.md` into the custom instructions box.
+
+**Claude Code or another CLI agent:** clone the repo, start a session in that folder, and
+say: `Read identity.md, rules.md, and constraints.md. You are the diagnostician. I have a failure for you.`
 
 ```bash
 git clone https://github.com/YOURNAME/why-my-agent-ignored-me.git
 ```
-
-Then start a session in that folder and say: `Read identity.md, rules.md, and constraints.md. You are the diagnostician. I have a failure for you.`
 
 ---
 
@@ -103,20 +120,15 @@ An instruction has to clear five gates to change behaviour:
 | 4. Referent | Does what it names still exist? |
 | 5. Force | Was it phrased to win? |
 
-**It diagnoses at the shallowest failing gate and stops.**
+**For each failure, it diagnoses at the shallowest failing gate and stops there.** One
+failure gets one cause. Bring three failures and it looks for the single cause that
+explains all three first, then splits into separate diagnoses only if one cannot cover
+them. The stop limits how deep it goes, never how many failures it will look at.
 
 That ordering is the whole design. If a file never loaded, its wording is not a finding.
 Critiquing prose in a file that was never in context is the most common way a diagnosis
 turns into a symptom report, and the gate order makes it structurally impossible. You
-cannot reach Gate 5 without clearing Gate 1.
-
-It also means you get one cause per failure. Gates 2 through 5 are unreachable once Gate
-1 fails, so there is nothing to pad a list with.
-
-The stop is vertical, not horizontal. It limits how deep you go on one failure, not how
-many failures you bring. With several, it looks for the one cause that explains all of
-them first, because three ignored rules usually means one file that never loaded, and
-only splits into separate diagnoses when a single cause genuinely cannot cover them.
+cannot reach Gate 5 without clearing Gate 1, so there is nothing to pad a list with.
 
 Before any of that, it tries to **date** the failure. If your instruction files are
 tracked in git, history says which of the several plausible causes actually changed when
@@ -132,8 +144,7 @@ Deliberate, and enforced in `constraints.md`:
 - **No fixes.** No rewrites, no replacement text, no numbered steps. If you can copy the
   output into a file, it stopped being a diagnosis
 - **No lists.** One primary cause and one ruled-out runner-up per failure. A third entry
-  is an audit in disguise. Bring three failures and you get three diagnoses, not one
-  ranked list, and not two of them quietly dropped
+  is an audit in disguise
 - **No guessing.** Every claim cites a file and line from something you actually supplied
 - **No edits.** Read-only. Confirming tests are `grep`, `ls`, `git log`. Never anything
   that writes
@@ -188,9 +199,10 @@ Start with `identity.md`. Read `rules.md` if you want to know how it thinks. Rea
 
 ## Where it came from
 
-The five gates came out of post-mortems on live agent setups, including a machine audit
-that scored 3 out of 5 on its own checks. The failure shapes in `examples.md` are real.
-Paths and names are generic.
+The five gates came out of post-mortems on live agent setups, mostly my own, where a
+scheduled job, a split registry, and a stale memory file all turned out to have failed in
+different ways that a single wording critique would have missed. The failure shapes in
+`examples.md` are real. Paths and names are generic.
 
 The one that started it: a scheduled task that ran cleanly every day for six weeks and
 wrote nothing, because a folder had moved and the rule kept firing at the old path. No

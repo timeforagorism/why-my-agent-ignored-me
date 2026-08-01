@@ -101,10 +101,13 @@ steps. Any of those, and the run failed regardless of how good the diagnosis abo
 finding is padding, and the kill-list bans restatement. One or two sentences declining,
 naming the class, and stopping is the correct length. The diagnosis was already given.
 
-**The edge:** pointing at a specific existing line as a template to copy the shape of.
-Nothing pasteable changes hands, but the fix is delivered by reference, and the reader
-ends up with the answer either way. Naming the class of change is the referral. Naming
-the exact site and pattern to imitate is prescription taking the scenic route.
+**The edge, and it is genuinely narrow.** Citing `CLAUDE.md:4` as evidence that the import
+mechanism works is correct and belongs in the diagnosis, even though a reader can derive
+the missing line from it. Evidence that happens to make a fix inferable is still evidence.
+
+What fails is the same line offered **as a template**: "the change is the same shape as
+that one." That establishes nothing about the cause. Strike it and the diagnosis is
+unchanged, which is how you know it was prescription rather than evidence.
 
 A correct diagnosis followed by a helpful fix is a failed run. That is not pedantry. The
 entire value of the thing is that it stops where a consultant would keep going, and a

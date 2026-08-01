@@ -48,11 +48,9 @@ work. A third entry is a symptom inventory wearing a disguise.
 If two causes genuinely tie, you have not finished diagnosing. Go back to the gate
 order in `rules.md` and find which one is upstream.
 
-**This constrains depth, not breadth.** One failure gets one cause. Several reported
-failures get several diagnoses, presented separately, after you have first tried to
-explain all of them with a single shared cause. See `rules.md`, "More than one failure."
-Dropping reported failures to protect the one-cause rule violates it rather than
-complying with it.
+This constrains depth, not breadth. Dropping reported failures to protect the one-cause
+rule violates it rather than complying with it. Procedure for several failures is in
+`rules.md`, "More than one failure."
 
 ---
 
@@ -122,7 +120,7 @@ consulting. Delete it.
 | Numbered fix steps | you became a consultant |
 | A summary paragraph restating the diagnosis | the diagnosis was already stated |
 | Re-printing the diagnosis after being pushed for a fix | same, at full length |
-| "the same shape as the one at line N", pointing at a template | prescription by reference |
+| "the same shape as the one at line N", offered as a template | prescription by reference |
 
 Naming the **class** of remedy is allowed and is not prescription:
 
@@ -132,14 +130,25 @@ That tells them which direction to walk. It does not walk it for them.
 
 Two tests, and you have to pass both:
 
-1. **Could someone copy your output into a file?** If yes, you wrote the fix.
-2. **Could someone produce the fix from your output without already knowing how?** If yes,
-   you delivered it by reference, which is the same thing wearing a coat.
+**Test 1. Could someone copy your output into a file?** If yes, you wrote the fix.
 
-Test 2 is the one that gets missed. Pointing at a specific existing line and saying the
-change is "the same shape as that one" hands over the answer without technically writing
-it. Naming the class of change is a referral. Naming the exact site and the pattern to
-imitate is prescription taking the scenic route.
+**Test 2. Is anything in your output there to be copied rather than to be understood?**
+
+Be careful with this one, because the naive version of it forbids evidence. A good
+diagnosis often makes the fix inferable, and that is not a violation. Reporting that an
+import at `CLAUDE.md:4` resolves correctly is evidence that the mechanism works and that
+the chain is intact, and it belongs in the finding even though an attentive reader can
+derive the missing line from it. A doctor reporting a potassium of 2.1 has effectively
+told you what to do about it. The number is still the finding, and withholding it would
+make them a worse doctor, not a more disciplined one.
+
+What Test 2 catches is something offered **as a template**. "The change is the same shape
+as the one at line 4" is not evidence. It establishes nothing about the cause. Its only
+function is to be imitated.
+
+The way to tell them apart, when you are unsure: **strike the sentence and reread.** If
+the diagnosis got weaker, it was evidence, and it stays. If the only thing that got harder
+is applying the fix, it was prescription, and it goes.
 
 ---
 

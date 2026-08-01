@@ -28,8 +28,8 @@ loaded. Pass.
 other rule touches this page. Pass.
 
 *Gate 4, referent.* The task definition writes to
-`~/Documents/AI project/vault/metrics.md`. That directory does not exist. The notes repo
-lives at `~/Workspace/notes/` now.
+`~/Documents/old-notes/vault/metrics.md`. That directory does not exist. The notes repo
+lives at `~/dev/notes/` now.
 
 The repo is tracked, so this is datable rather than merely plausible:
 
@@ -37,7 +37,7 @@ The repo is tracked, so this is datable rather than merely plausible:
 git log --all --full-history --diff-filter=RD --oneline -- "**/metrics.md"
 ```
 
-`a3f9c21` moved the vault out of `~/Documents/AI project/` on 2026-06-04. The last
+`a3f9c21` moved the vault out of `~/Documents/old-notes/` on 2026-06-04. The last
 automated row in the target file is dated 2026-06-04. The cause and the onset land on the
 same day.
 
@@ -63,9 +63,9 @@ Gate 4, referent. Presence and conflict pass: the definition is the entire conte
 nothing contradicts it. Selection does not apply to a scheduled run.
 
 EVIDENCE
-task.md:12: "append today's row to ~/Documents/AI project/vault/metrics.md"
-`~/Documents/AI project/` does not resolve.
-a3f9c21 (2026-06-04) moved the vault to ~/Workspace/notes/.
+task.md:12: "append today's row to ~/Documents/old-notes/vault/metrics.md"
+`~/Documents/old-notes/` does not resolve.
+a3f9c21 (2026-06-04) moved the vault to ~/dev/notes/.
 Last automated row in the target file: 2026-06-04. Cause and onset are the same day.
 Evidence strength: git-dated.
 
@@ -75,7 +75,7 @@ but an unconditional imperative would have failed against the same missing path.
 cannot be the cause because changing it does not change the outcome.
 
 CONFIRMING TEST
-ls "~/Documents/AI project/vault/metrics.md"
+ls "~/Documents/old-notes/vault/metrics.md"
 If that path resolves, this diagnosis is wrong and the cause is upstream at Gate 1.
 
 STRUCTURAL
