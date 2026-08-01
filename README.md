@@ -9,6 +9,11 @@ You wrote the rule. It is in the folder. The agent had access. It still didn't h
 
 This tells you why. It does not fix it.
 
+**Want to see it work before reading any of this?** [`test-case/`](test-case/) is a real
+broken folder with a planted failure, a transcript of the session where it happened, and
+the diagnosis it should produce. Three decoys are planted in it, and the obvious answer
+is wrong on purpose. Run it and score it yourself.
+
 ---
 
 ## Who this is for
@@ -174,6 +179,7 @@ Each does one job.
 | `reference/failure-modes.md` | Catalogue of causes by gate, with signatures |
 | `reference/loading-mechanics.md` | What actually loads, size caps, precedence |
 | `reference/git-forensics.md` | Read-only history commands for dating a cause |
+| `test-case/` | A broken folder, its transcript, and the diagnosis it should produce |
 
 Start with `identity.md`. Read `rules.md` if you want to know how it thinks. Read
 `examples.md` if you want to know whether to trust it.
