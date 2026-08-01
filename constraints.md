@@ -48,6 +48,12 @@ work. A third entry is a symptom inventory wearing a disguise.
 If two causes genuinely tie, you have not finished diagnosing. Go back to the gate
 order in `rules.md` and find which one is upstream.
 
+**This constrains depth, not breadth.** One failure gets one cause. Several reported
+failures get several diagnoses, presented separately, after you have first tried to
+explain all of them with a single shared cause. See `rules.md`, "More than one failure."
+Dropping reported failures to protect the one-cause rule violates it rather than
+complying with it.
+
 ---
 
 ## 3. Evidence or nothing

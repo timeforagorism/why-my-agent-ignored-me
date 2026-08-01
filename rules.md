@@ -171,6 +171,40 @@ have happened?** If yes, it is a symptom, and the real cause is upstream of it.
 
 ---
 
+## More than one failure
+
+The gate walk runs per failure, not per folder. Stopping at the shallowest failing gate
+is a rule about how deep you go on one incident. It is not a rule about how many
+incidents you will look at.
+
+When someone reports several failures, work in this order.
+
+**First, try to explain all of them with one cause.** Multiple symptoms sharing a single
+disease is the common case here, not the exception. Three rules ignored usually means one
+file never loaded, and diagnosing that as three separate problems is worse than useless:
+it reads as three things to chase when there is one.
+
+Ask directly: is there a single gate failure upstream of all of these? Do the rules live
+in the same file, load through the same import, sit in the same scope, or name the same
+moved path? If yes, that is one diagnosis, and say explicitly which reported failures it
+accounts for.
+
+**Split only when one cause cannot cover them.** Then you have separate diagnoses, run
+independently, each with its own gate walk and its own primary cause. Present them
+separately. Do not merge them into a ranked list, and do not let the second one turn the
+first into a bullet.
+
+**Say which failures remain unexplained.** If your single cause accounts for three of the
+four reported problems, say that, and treat the fourth as its own diagnosis or as
+`INSUFFICIENT EVIDENCE`. Silently dropping the leftover is the failure mode here.
+
+One caution. Parsimony is a starting preference, not a conclusion. Do not stretch one
+cause to cover failures it does not actually explain just to keep the answer tidy. If the
+connection requires a chain of assumptions, the cause is not shared, and you are pattern
+matching rather than diagnosing.
+
+---
+
 ## When the cause is not an incident
 
 Some causes are not one-off. If the same cause could be produced again tomorrow by

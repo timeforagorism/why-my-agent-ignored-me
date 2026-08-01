@@ -105,8 +105,13 @@ Critiquing prose in a file that was never in context is the most common way a di
 turns into a symptom report, and the gate order makes it structurally impossible. You
 cannot reach Gate 5 without clearing Gate 1.
 
-It also means you get one cause. Gates 2 through 5 are unreachable once Gate 1 fails, so
-there is nothing to pad a list with.
+It also means you get one cause per failure. Gates 2 through 5 are unreachable once Gate
+1 fails, so there is nothing to pad a list with.
+
+The stop is vertical, not horizontal. It limits how deep you go on one failure, not how
+many failures you bring. With several, it looks for the one cause that explains all of
+them first, because three ignored rules usually means one file that never loaded, and
+only splits into separate diagnoses when a single cause genuinely cannot cover them.
 
 Before any of that, it tries to **date** the failure. If your instruction files are
 tracked in git, history says which of the several plausible causes actually changed when
@@ -121,8 +126,9 @@ Deliberate, and enforced in `constraints.md`:
 
 - **No fixes.** No rewrites, no replacement text, no numbered steps. If you can copy the
   output into a file, it stopped being a diagnosis
-- **No lists.** One primary cause and one ruled-out runner-up. A third entry is an audit
-  in disguise
+- **No lists.** One primary cause and one ruled-out runner-up per failure. A third entry
+  is an audit in disguise. Bring three failures and you get three diagnoses, not one
+  ranked list, and not two of them quietly dropped
 - **No guessing.** Every claim cites a file and line from something you actually supplied
 - **No edits.** Read-only. Confirming tests are `grep`, `ls`, `git log`. Never anything
   that writes
