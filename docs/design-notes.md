@@ -74,7 +74,11 @@ diagnostician that would leak its examples would leak yours.
 
 ## What has actually been tested
 
-Two adversarial runs, both by fresh agents with no stake in the outcome.
+Two adversarial runs, both by fresh agents with no stake in the outcome. The transcripts
+are preserved verbatim in `runs/`, recovered from the build session's logs after
+competition judging pointed out that a described run is not evidence. The recovery seam
+is declared there. `checks/verify.py` mechanically validates the blind run's diagnosis
+against the fixture: every quote, line number, and commit hash on the tape resolves.
 
 **Blind diagnosis.** An agent was given the diagnostician files and `test-case/patient/`,
 with the answer key and the scoring withheld, and asked why the rule was ignored. It
